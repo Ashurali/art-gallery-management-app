@@ -29,13 +29,7 @@ const getAllArtboards = async () => {
         artworks.value = response.data.data;
         await nextTick();
         artworksRefs.value = [];
-        console.log(response);
     } catch (error) {
-        if (error.response && error.response.data) {
-            console.log(error.response.data.errors);
-        } else {
-            console.log(error);
-        }
     }
 };
 

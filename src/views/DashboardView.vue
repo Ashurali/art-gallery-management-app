@@ -39,18 +39,18 @@ const handleLogout = async () => {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
         router.push('/login');
-        console.log(response);
     } catch (error) {
-        if (error.response && error.response.data) {
-            console.log(error.response.data.errors);
-        } else {
-            console.log(error);
-        }
     }
 }
 
 const isDark = useDark()
 const toggleDark = useToggle(isDark)
+
+const isVisibile = ref(false);
+
+const toggleDropdown = () => {
+    isVisibile.value = !isVisibile.value;
+}
 
 const sidebar = [
     {
@@ -106,11 +106,6 @@ const getOrders = async () => {
         pendingOrdersValues.value = orders.value.filter(order => order.status === 'Pending');
 
     } catch (error) {
-        if (error.response && error.response.data) {
-            console.log(error.response.data.errors);
-        } else {
-            console.log(error);
-        }
     }
 }
 

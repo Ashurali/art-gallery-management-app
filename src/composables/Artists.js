@@ -14,11 +14,9 @@ export default function useArtists() {
                     Authorization: `Bearer ${localStorage.getItem("token")}`,
                 },
             });
-            console.log(response);
             artists.value = response.data.data;
             totalArtists.value = response.data.meta.total;
         } catch (error) {
-            console.log(error);
         }
     };
 
@@ -31,7 +29,6 @@ export default function useArtists() {
             });
             artist.value = response.data.data;
         } catch (error) {
-            console.log(error);
         }
     };
 
@@ -73,7 +70,6 @@ export default function useArtists() {
             });
             await getArtists();
         } catch (error) {
-            console.log(error);
         }
     };
 

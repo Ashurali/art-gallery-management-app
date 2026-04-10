@@ -23,17 +23,16 @@ export default function useCategories() {
             meta.value = response.data.meta;
             pages.value = response.data.links;
         } catch (error) {
-            console.log(error);
         }
-    },
+    }
 
-    goToPage = async (page) => {
+    const goToPage = async (page) => {
         if (page >= 1 && page <= meta.value.last_page) {
             await getCategories(page);
         }
-    },
+    }
 
-    getPages = () => {
+    const getPages = () => {
         let pagesArray = [];
         for (let i = 1; i <= meta.value.last_page; i++) {
             pagesArray.push(i);
@@ -50,7 +49,6 @@ export default function useCategories() {
             });
             category.value = response.data.data;
         } catch (error) {
-            console.log(error);
         }
     }
 
@@ -93,7 +91,6 @@ export default function useCategories() {
             });
             await getCategories();
         } catch (error) {
-            console.log(error);
         }
     }
 

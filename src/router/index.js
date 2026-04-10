@@ -4,7 +4,7 @@ import LoginView from '../views/LoginView.vue'
 import RegisterView from '../views/RegisterView.vue'
 import DashboardView from '../views/DashboardView.vue'
 import ArtboardsView from '../views/ArtboardsView.vue'
-import ArtboradEditView from '../views/ArtboardEditView.vue'
+import ArtboardEditView from '../views/ArtboardEditView.vue'
 import CategoriesView from '../views/CategoriesView.vue'
 import BuyView from '../views/BuyView.vue'
 import ArtistsView from '../views/ArtistsView.vue'
@@ -119,7 +119,7 @@ const router = createRouter({
       path: '/artboards/:id',
       name: 'artboard-edit',
       props: true,
-      component: ArtboradEditView,
+      component: ArtboardEditView,
       beforeEnter: (to, from, next) => {
         if (!localStorage.getItem('token')) {
           next('/unauthorized')

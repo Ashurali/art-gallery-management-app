@@ -18,13 +18,7 @@ const getAllArtboards = async () => {
     try {
         const response = await axios.get('http://localhost:8000/api/artboards/all');
         artboards.value = response.data.data;
-        console.log(response);
     } catch (error) {
-        if (error.response && error.response.data) {
-            console.log(error.response.data.errors);
-        } else {
-            console.log(error);
-        }
     }
 };
 
@@ -39,13 +33,7 @@ const handleLogout = async () => {
         localStorage.removeItem('user');
         localStorage.removeItem('role');
         router.push('/login');
-        console.log(response);
     } catch (error) {
-        if (error.response && error.response.data) {
-            console.log(error.response.data.errors);
-        } else {
-            console.log(error);
-        }
     }
 }
 
@@ -57,7 +45,6 @@ const handleMakeOrder = async () => {
             }
         });
     } catch (error) {
-        console.log(error);
     }
 }
 
@@ -87,35 +74,16 @@ const router = useRouter();
 const isDark = useDark()
 const toggleDark = useToggle(isDark)
 
-// const artboardsByCategory = ref([]);
-
-// const getArtboardsByCategory = async (category) => {
-//     try {
-//         const response = await axios.get(`http://localhost:8000/api/artboards/${category}`);
-//         artboardsByCategory.value = response.data.data;
-//         console.log(response);
-//     } catch (error) {
-//         if (error.response && error.response.data) {
-//             console.log(error.response.data.errors);
-//         } else {
-//             console.log(error);
-//         }
-//     }
-// }
-
 const cart = ref([]);
 
 const addToCart = (artboard) => {
     cart.value.push(artboard);
     localStorage.setItem('cart', JSON.stringify(cart.value));
-    console.log(cart.value);
 };
 
 const removeFromCart = (artboard) => {
     cart.value = cart.value.filter(item => item.id !== artboard.id);
-    form.value.artboards = cart.value;
     localStorage.setItem('cart', JSON.stringify(cart.value));
-    console.log(cart.value);
 };
 
 const total = computed(() => {
@@ -123,15 +91,14 @@ const total = computed(() => {
     cart.value.forEach(artboard => {
         total += artboard.price;
     });
-    console.log(total);
     return total;
 });
 
-const form = ref({
+const form = computed(() => ({
     user_id: localStorage.getItem('user_id'),
     artboards: cart.value,
-    total: total
-});
+    total: total.value
+}));
 
 const showLogoutConfirmationModal = ref(false);
 
@@ -152,7 +119,6 @@ const handleOrder = async () => {
     }, 3500);
     cart.value = [];
     localStorage.setItem('cart', JSON.stringify(cart.value));
-    form.value.artboards = cart.value;
 };
 </script>
 
@@ -261,19 +227,6 @@ const handleOrder = async () => {
             <p class="pt-3 mb-6 text-lg text-gray-700 dark:text-gray-200">
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.
             </p>
-
-            <!-- <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" @click="getArtboardsByCategory(25)">
-                Get Artboards By Category
-            </button>
-
-            <div class="columns-1 md:columns-3 gap-x-8 pt-2" v-if="artboardsByCategory"> 
-                <figure class="py-4 [break-inside:avoid]" v-for="artboard in artboardsByCategory" :key="artboard.id">
-                    <img :src="artboard.image" alt="artboard" class="rounded-lg">
-                    <figcaption class="mt-3 text-center text-gray-900 dark:text-gray-200 font-bold">
-                        {{ artboard.title }}
-                    </figcaption>
-                </figure>
-            </div> -->
 
             <div class="flex justify-center items-center">
                 <span v-if="(isLoading === false && filtredArtboards.length === 0)" class="text-center text-3xl text-gray-900 dark:text-gray-500 font-bold pt-5">Nothing found.</span>

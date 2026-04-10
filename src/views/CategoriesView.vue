@@ -42,13 +42,7 @@ const handleLogout = async () => {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
         router.push('/login');
-        console.log(response);
     } catch (error) {
-        if (error.response && error.response.data) {
-            console.log(error.response.data.errors);
-        } else {
-            console.log(error);
-        }
     }
 }
 
@@ -108,15 +102,12 @@ const handleAddCategory = async () => {
                 Authorization: `Bearer ${localStorage.getItem('token')}`
             }
         });
-        console.log(response);
         showAddCategoryModal.value = false;
         getCategories();
         showSuccessToaster.value = true;
     } catch (error) {
         if (error.response && error.response.data) {
             errors.value = error.response.data.errors;
-        } else {
-            console.log(error);
         }
     }
 }
@@ -142,7 +133,6 @@ const handleDeleteCategory = async () => {
                 Authorization: `Bearer ${localStorage.getItem('token')}`
             }
         });
-        console.log(response);
         showDeleteConfirmationModal.value = false;
         getCategories();
         showDeleteToaster.value = true;
@@ -152,8 +142,6 @@ const handleDeleteCategory = async () => {
         } else {
             errors.value = error.response.data.errors;
         }
-        console.log(errors.value);
-        console.log(message.value);
     }
 }
 
@@ -194,16 +182,12 @@ const handleEditCategory = async () => {
                 Authorization: `Bearer ${localStorage.getItem('token')}`
             }
         });
-        console.log(response);
         showEditCategoryModal.value = false;
         getCategories(meta.value.current_page);
         showEditToaster.value = true;
     } catch (error) {
         if (error.response && error.response.data) {
             errors.value = error.response.data.errors;
-            console.log(error.response.data.errors);
-        } else {
-            console.log(error);
         }
     }
 }

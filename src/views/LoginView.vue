@@ -32,14 +32,12 @@ const login = async () => {
             router.push('/buy');
         }
 
-        console.log(response);
     } catch (error) {
         if (error.response.status === 401) {
             message.value = error.response.data.message;
         } else {
             errors.value = error.response.data.errors;
         }
-        console.log(errors.value);
     }
 }
 

@@ -48,13 +48,7 @@ const handleLogout = async () => {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
         router.push('/login');
-        console.log(response);
     } catch (error) {
-        if (error.response && error.response.data) {
-            console.log(error.response.data.errors);
-        } else {
-            console.log(error);
-        }
     }
 }
 
@@ -120,7 +114,6 @@ const handleDeleteArtboard = async () => {
                 Authorization: `Bearer ${localStorage.getItem('token')}`
             }
         });
-        console.log(response);
         showDeleteConfirmationModal.value = false;
         getArtboards();
         showDeleteToaster.value = true;
@@ -130,8 +123,6 @@ const handleDeleteArtboard = async () => {
         } else {
             errors.value = error.response.data.errors;
         }
-        console.log(errors.value);
-        console.log(message.value);
     }
 }
 
@@ -190,15 +181,12 @@ const handleAddArtboard = async () => {
                 'Content-Type': 'multipart/form-data'
             }
         });
-        console.log(response);
         showAddArtboardModal.value = false;
         getArtboards();
         showSuccessToaster.value = true;
     } catch (error) {
         if (error.response && error.response.data) {
             errors.value = error.response.data.errors;
-        } else {
-            console.log(error);
         }
     }
 }

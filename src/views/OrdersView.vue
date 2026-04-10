@@ -32,13 +32,7 @@ const handleLogout = async () => {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
         router.push('/login');
-        console.log(response);
     } catch (error) {
-        if (error.response && error.response.data) {
-            console.log(error.response.data.errors);
-        } else {
-            console.log(error);
-        }
     }
 }
 
@@ -94,13 +88,7 @@ const getOrders = async () => {
             }
         });
         orders.value = response.data.data;
-        console.log(response);
     } catch (error) {
-        if (error.response && error.response.data) {
-            console.log(error.response.data.errors);
-        } else {
-            console.log(error);
-        }
     }
 }
 
@@ -115,9 +103,7 @@ const approveOrder = async ( orderId ) => {
             }
         });
         getOrders();
-        console.log(response);
     } catch (error) {
-        console.log(error);
     }
 }
 
@@ -129,9 +115,7 @@ const rejectOrder = async ( orderId ) => {
             }
         });
         getOrders();
-        console.log(response);
     } catch (error) {
-        console.log(error);
     }
 }
 

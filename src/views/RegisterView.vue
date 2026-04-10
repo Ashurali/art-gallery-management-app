@@ -24,8 +24,6 @@ const form = ref({
 const handleRegister = async () => {
     try {
         const response = await axios.post('http://localhost:8000/api/v1/register', form.value);
-        console.log(response);
-        
         localStorage.setItem('token', response.data.access_token);
         localStorage.setItem('user', JSON.stringify(response.data.user));
         localStorage.setItem('user_id', JSON.stringify(response.data.user.id));
@@ -37,7 +35,6 @@ const handleRegister = async () => {
         }
 
     } catch (error) {
-        console.log(error);
         errors.value = error.response.data.errors;
     }
 }

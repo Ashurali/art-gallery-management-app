@@ -16,10 +16,6 @@ const menus = [
     name: 'Buy',
     path: '/buy',
   },
-  {
-    name: 'Contact',
-    path: '/contact',
-  },
 ]
 
 const features = [

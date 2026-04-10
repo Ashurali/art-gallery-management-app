@@ -20,7 +20,6 @@ export default function useArtboards() {
             });
             latestArtboards.value = response.data.data;
         } catch (error) {
-            console.log(error);
         }
     };
 
@@ -36,7 +35,6 @@ export default function useArtboards() {
             meta.value = response.data.meta;
             pages.value = response.data.links;
         } catch (error) {
-            console.log(error);
         }
     };
 
@@ -63,7 +61,6 @@ export default function useArtboards() {
             });
             artboard.value = response.data.data;
         } catch (error) {
-            console.log(error);
         }
     };
 
@@ -109,7 +106,6 @@ export default function useArtboards() {
             });
             await getArtboards();
         } catch (error) {
-            console.log(error);
         }
     }
 

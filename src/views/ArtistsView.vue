@@ -41,13 +41,7 @@ const handleLogout = async () => {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
         router.push('/login');
-        console.log(response);
     } catch (error) {
-        if (error.response && error.response.data) {
-            console.log(error.response.data.errors);
-        } else {
-            console.log(error);
-        }
     }
 }
 
@@ -111,15 +105,12 @@ const handleAddArtist = async () => {
                 Authorization: `Bearer ${localStorage.getItem('token')}`
             }
         });
-        console.log(response);
         showAddArtistModal.value = false;
         getArtists();
         showSuccessToaster.value = true;
     } catch (error) {
         if (error.response && error.response.data) {
             errors.value = error.response.data.errors;
-        } else {
-            console.log(error);
         }
     }
 }
@@ -164,7 +155,6 @@ const handleDeleteArtist = async () => {
                 Authorization: `Bearer ${localStorage.getItem('token')}`
             }
         });
-        console.log(response);
         showDeleteConfirmationModal.value = false;
         getArtists();
         showDeleteToaster.value = true;
@@ -174,8 +164,6 @@ const handleDeleteArtist = async () => {
         } else {
             errors.value = error.response.data.errors;
         }
-        console.log(errors.value);
-        console.log(message.value);
     }
 }
 
@@ -209,16 +197,12 @@ const handleEditArtist = async () => {
                 Authorization: `Bearer ${localStorage.getItem('token')}`
             }
         });
-        console.log(response);
         showEditArtistModal.value = false;
         getArtists();
         showEditToaster.value = true;
     } catch (error) {
         if (error.response && error.response.data) {
             errors.value = error.response.data.errors;
-            console.log(error.response.data.errors);
-        } else {
-            console.log(error);
         }
     }
 }
